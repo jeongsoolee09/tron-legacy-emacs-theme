@@ -116,7 +116,7 @@
    `(font-lock-string-face                    ((,class (:foreground ,str))))
    `(font-lock-type-face                      ((,class (:foreground ,type ))))
    `(font-lock-variable-name-face             ((,class (:foreground ,var))))
-   `(font-lock-warning-face                   ((,class (:foreground ,warning :background ,bg2))))
+   `(font-lock-warning-face                   ((,class (:foreground ,tron-red :background ,bg1))))
 
    ;;;;; More built-in UI
    `(region                                   ((,class (:background ,bg-hl :distant-foreground ,fg0 :extend nil))))
@@ -140,6 +140,9 @@
    `(line-number-current-line                 ((,class (:foreground ,fg1 :background unspecified))))
    `(trailing-whitespace                      ((,class :foreground unspecified :background ,warning)))
    `(lazy-highlight                           ((,class (:foreground ,fg2 :background ,bg3))))
+   `(header-line                              ((,class (:foreground ,fg2 :background ,bg1))))
+   `(tool-bar                                 ((,class (:background ,bg1))))
+   `(tab-line                                 ((,class (:foreground ,fg2 :background ,bg1))))
 
    ;;;;; which-func
    `(which-func                               ((t (:foreground ,tron-orange))))
@@ -161,6 +164,11 @@
    `(company-tooltip-annotation               ((t (:foreground ,doc)))) ; parameter hints etc.
    `(company-template-field                   ((t (:foreground ,fg1 :background ,bg-hl))))
 
+   ;;;;; Corfu
+   `(corfu-default                            ((t (:foreground ,fg2 :background ,bg1))))
+   `(corfu-current                            ((t (:foreground ,fg2 :background "#17181b"))))
+   `(corfu-border                             ((t (:background ,bg1))))
+
    ;;;;; Org mode
    `(org-document-title                       ((,class (:foreground ,type :height 1.2 :bold t))))
    `(org-level-1                              ((,class (:bold nil :foreground ,tron-bluegreen :height 1.1))))
@@ -173,7 +181,7 @@
    `(org-footnote                             ((,class (:underline t :foreground ,fg4))))
    `(org-link                                 ((,class (:underline t :foreground ,type ))))
    `(org-special-keyword                      ((,class (:foreground ,tron-green))))
-   `(org-block                                ((,class (:foreground ,fg2 :background ,bg2 :extend t))))
+   `(org-block                                ((,class (:foreground ,fg2 :background ,bg1 :extend t))))
    `(org-quote                                ((,class (:inherit org-block :slant italic))))
    `(org-verse                                ((,class (:inherit org-block :slant italic))))
    `(org-todo                                 ((,class (:box (:line-width 1 :color ,tron-lightred)
@@ -512,9 +520,14 @@
    `(git-gutter-fr:modified                   ((t (:foreground ,vc-b :weight normal))))
 
    ;;;;; diff-hl (git gutter)
-   `(diff-hl-insert                           ((t (:background ,vc-g :foreground ,vc-g))))
-   `(diff-hl-delete                           ((t (:background ,vc-r :foreground ,vc-r))))
-   `(diff-hl-change                           ((t (:background ,vc-b :foreground ,vc-b))))
+   ;; Unstaged hunks draw a bright border (foreground) around a dim fill
+   ;; (background); staged hunks (`diff-hl-reference-*') are fill only.
+   `(diff-hl-insert                           ((t (:foreground ,tron-lightgreen :background ,tron-green-bghl))))
+   `(diff-hl-delete                           ((t (:foreground ,tron-lightred :background ,tron-red-bghl))))
+   `(diff-hl-change                           ((t (:foreground ,tron-lightblue :background ,tron-blue-bghl))))
+
+   ;;;;; Elfeed
+   `(elfeed-search-title-face                 ((t (:foreground ,fg2 :background ,bg1))))
 
    ;;;;; Neo tree
    `(neo-dir-link-face                        ((t (:foreground "#cccccc"))))
@@ -571,10 +584,21 @@
    ;;;;; lsp-ui
    `(lsp-ui-doc-background                    ((t (:background ,bg0))))
 
+   ;;;;; pdf-view
+   `(pdf-view-region                          ((t (:foreground ,fg1 :background ,bg-hl))))
+   `(pdf-view-rectangle                       ((t (:foreground ,fg1 :background ,bg-hl))))
+
    ;;;;; flycheck
    `(flycheck-info                            ((t (:underline (:style wave :color ,tron-green)))))
    `(flycheck-error                           ((t (:underline (:style wave :color ,tron-lightred)))))
-   `(flycheck-warning                         ((t (:underline (:style wave :color ,tron-yellow)))))))
+   `(flycheck-warning                         ((t (:underline (:style wave :color ,tron-yellow))))))
+
+  (custom-theme-set-variables
+   'tron-legacy
+   `(pdf-view-midnight-colors '(,fg1 . ,bg1))
+   ;; Lift near-black (not only pure black) text up to the default foreground.
+   '(pdf-view-midnight-gamma 2.5)
+   '(pdf-view-midnight-gamma-before-invert t)))
 
 ;;;###autoload
 (when (and (boundp 'custom-theme-load-path) load-file-name)
